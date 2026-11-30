@@ -1,0 +1,12 @@
+# Changelog
+
+What changed in each version of the Voxus Campaign template, newest first, and whether you need
+to do anything.
+
+## 1.0.0 (2026-11-30)
+
+- First release. Credits Voxus in GA4 for visits that started after a Voxus ad, on the hit that
+  opens the session, in your server container.
+- When the visitor's browser clock, or Voxus's, runs ahead of your server's, the other paid media
+  or Voxus ad view it timed now counts as just now instead of being ignored, so the most recent
+  one is credited. Nothing to do.
