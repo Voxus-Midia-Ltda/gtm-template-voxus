@@ -1,5 +1,7 @@
 homepage: https://www.voxus.com.br
 documentation: https://github.com/Voxus-Midia-Ltda/gtm-template-voxus#readme
 versions:
+  - sha: 3fe78b6e91ee560c71987675084c3dfc27f5a099
+    changeNotes: "v1.0.1: Fixed: when the Voxus tag had recorded another paid media in the last 24 hours, Voxus was never credited, even when its ad was seen more recently. Nothing to do: update the template."
   - sha: b749e30e3db6f71bdc6398855c16d0b62e13b35f
     changeNotes: "v1.0.0: First release. Credits Voxus in GA4 for visits that started after a Voxus ad, on the hit that opens the session, in your server container.; When the visitor's browser clock, or Voxus's, runs ahead of your server's, the other paid media or Voxus ad view it timed now counts as just now instead of being ignored, so the most recent one is credited. Nothing to do."
