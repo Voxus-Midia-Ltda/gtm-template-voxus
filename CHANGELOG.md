@@ -3,6 +3,11 @@
 What changed in each version of the Voxus Campaign template, newest first, and whether you need
 to do anything.
 
+## 1.0.1 (2026-11-30)
+
+- Fixed: when the Voxus tag had recorded another paid media in the last 24 hours, Voxus was never
+  credited, even when its ad was seen more recently. Nothing to do: update the template.
+
 ## 1.0.0 (2026-11-30)
 
 - First release. Credits Voxus in GA4 for visits that started after a Voxus ad, on the hit that

@@ -337,7 +337,8 @@ function daysFromCivil(year, month, day) {
     const era = floorDiv(y, 400);
     const yearOfEra = y - era * 400;
     const dayOfYear = floorDiv(153 * (month > 2 ? month - 3 : month + 9) + 2, 5) + day - 1;
-    const dayOfEra = yearOfEra * 365 + floorDiv(yearOfEra, 4) - floorDiv(yearOfEra, 100) + dayOfYear;
+    // Subtraction last: GTM's sandbox evaluates a + b - c + d as a + b - (c + d) (see eslint.config.mjs).
+    const dayOfEra = yearOfEra * 365 + floorDiv(yearOfEra, 4) + dayOfYear - floorDiv(yearOfEra, 100);
     return era * 146097 + dayOfEra - 719468;
 }
 // Epoch seconds of an ISO 8601 date with offset, as /verify's dateTz
@@ -393,7 +394,7 @@ function parseIsoSeconds(value) {
 // hand. The Gallery only knows commit SHAs, and a template can't hold its own commit's SHA, so this
 // is how the code says which release it is: it is sent to /verify/sgtm as X-Voxus-Template-Version.
 // 0.0.0 until the first release.
-const TEMPLATE_VERSION = '1.0.0';
+const TEMPLATE_VERSION = '1.0.1';
 
 // The /verify/sgtm call: request, answer and the verdict cache, with its cleanup.
 // A failed verdict, with the API's error code when it sent one (bad_key, not_whitelisted,
