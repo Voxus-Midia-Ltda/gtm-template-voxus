@@ -3,7 +3,7 @@ ___TERMS_OF_SERVICE___
 By creating or modifying this file you agree to Google Tag Manager's Community
 Template Gallery Developer Terms of Service available at
 https://developers.google.com/tag-manager/gallery-tos (or such other URL as
-Google may provide), as may be modified from time to time.
+Google may provide), as modified from time to time.
 
 
 ___INFO___
@@ -396,7 +396,7 @@ function parseIsoSeconds(value) {
 // hand. The Gallery only knows commit SHAs, and a template can't hold its own commit's SHA, so this
 // is how the code says which release it is: it is sent to /verify/sgtm as X-Voxus-Template-Version.
 // 0.0.0 until the first release.
-const TEMPLATE_VERSION = '1.0.2';
+const TEMPLATE_VERSION = '1.0.3';
 
 // The /verify/sgtm call: request, answer and the verdict cache, with its cleanup.
 // A failed verdict, with the API's error code when it sent one (bad_key, not_whitelisted,
