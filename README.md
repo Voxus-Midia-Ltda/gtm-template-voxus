@@ -25,7 +25,9 @@ and sessions are left as they are.
 ## Requirements
 
 - A **server-side GTM container**, with the **GA4 client** receiving your site's GA4 hits (your
-  web container's Google tag sends them to the server container).
+  web container's Google tag sends them to the server container), and a **Google Analytics: GA4
+  tag** in the server container that sends them on to GA4. The client alone sends nothing: without
+  the tag, GA4 gets no data at all.
 - A **Voxus key** for your advertiser account (`vxsgtm_...`). Voxus sends it; ask your Voxus
   contact. It identifies your account and Voxus campaign, so there is nothing else to configure.
 - The Voxus tag on your site. The template reads two cookies the tag writes to compare Voxus with
@@ -73,9 +75,12 @@ then sent exactly as before.
 Open your site in a new session with the server container in preview mode, and select the first
 GA4 hit (`page_view`):
 
+- **Tags**: your **Google Analytics: GA4** tag **fired** for the hit. If it didn't, the hit never
+  reaches GA4, with or without Voxus: fix the tag's trigger first.
 - **Console**: one `Voxus Campaign: applied (campaign_...)` or `Voxus Campaign: not applied
   (<reason>)` line for the hit. The reasons are listed below.
-- **Outgoing HTTP requests**: at most **one** call to `api.voxus.tv/verify/sgtm` for the hit.
+- **Outgoing HTTP requests**: up to **three** calls to `api.voxus.tv/verify/sgtm` for the hit
+  (see [Calls to Voxus](#how-it-decides)); none for a visitor answered in the last minute.
 - **Event data** sent to Google: `campaign_source`, `campaign_medium` and `campaign_name` from Voxus
   when it says `applied`, and your original values otherwise.
 - **No errors** in the console before you publish. A template whose permissions were changed on
@@ -125,11 +130,13 @@ recent. On a tie, the other media wins. A time ahead of your server's clock (the
 browser clock, or Voxus's, running ahead) counts as just now; one more than 24 hours ahead is
 ignored.
 
-**One call per visitor.** The answer is kept in the server's template storage for a minute per
-key and visitor IP, so the four variables of one hit, and other sessions the same visitor opens
-soon after (another tab), make a single call. A failed call is kept for 30 seconds, so a hit never
-mixes a Voxus value with an original one. Expired answers are removed from the storage, so it
-only holds the last couple of minutes of visitors.
+**Calls to Voxus.** GTM evaluates the three field variables in parallel, and each one evaluates
+`Voxus Campaign - verify`, so the hit that opens a session can make up to three identical calls.
+Their answers are the same, so the three values agree. Only if one call fails while another
+succeeds can one hit get an original value next to a Voxus one. Each answer is kept in the
+server's template storage for a minute per key and visitor IP (a failed call for 30 seconds), so
+other sessions the same visitor opens soon after (another tab) make no new call. Expired answers
+are removed from the storage, so it only holds the last couple of minutes of visitors.
 
 ## Data sent to Voxus
 
@@ -152,7 +159,7 @@ transfer in your privacy policy as your data protection rules require.
 | Reads cookies: `other_v2`, `voxusmediamanager_ot_block_window` | to compare Voxus with your other paid media |
 | Reads the request: headers `cf-connecting-ip`, `forwarded`, `x-forwarded-for`, `x-real-ip`, and the remote address | to know the visitor's IP |
 | Sends HTTP requests to `https://api.voxus.tv/verify/sgtm*` only | to ask Voxus |
-| Accesses template storage | to call Voxus once per visitor |
+| Accesses template storage | to reuse Voxus's answer for a visitor for a minute |
 | Logs to the console, in debug mode only | to show `applied` / `not applied` in preview |
 
 ## Limitations

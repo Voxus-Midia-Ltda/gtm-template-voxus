@@ -3,6 +3,12 @@
 What changed in each version of the Voxus Campaign template, newest first, and whether you need
 to do anything.
 
+## 1.0.2 (2026-12-01)
+
+- The help text of "What this variable returns" now describes the setup in this README: an
+  "Augment event" transformation, instead of editing your GA4 tag's parameters. Nothing to do if
+  your setup already uses the transformation.
+
 ## 1.0.1 (2026-11-30)
 
 - Fixed: when the Voxus tag had recorded another paid media in the last 24 hours, Voxus was never

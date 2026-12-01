@@ -58,7 +58,7 @@ ___TEMPLATE_PARAMETERS___
     ],
     "simpleValueType": true,
     "defaultValue": "campaign",
-    "help": "Create one \"Voxus campaign\" variable (e.g. \"Voxus Campaign - verify\"), then one variable per field (source, medium, name) that reads it. Map each field variable to the GA4 tag parameter of the same name, under \"Parameters to add / edit\". Only the campaign variable asks /verify, once per hit, so the three fields always agree. When Voxus does not apply, a field returns the hit's original value, so the parameter is left as it was."
+    "help": "Create one \"Voxus campaign\" variable (e.g. \"Voxus Campaign - verify\"), then one variable per field (source, medium, name) that reads it. Add the three field variables to your GA4 hits with an \"Augment event\" transformation (campaign_source, campaign_medium, campaign_name), limited to the Google Analytics: GA4 tag type; never map the campaign variable itself. Only the campaign variable asks Voxus, and the three fields read its answer. When Voxus does not apply, a field returns the hit's original value, so the parameter is left as it was."
   },
   {
     "type": "TEXT",
@@ -171,13 +171,15 @@ const CLOUDFLARE_IP_HEADER = 'cf-connecting-ip';
 // Some servers report an IPv4 client as an IPv4-mapped IPv6 address (::ffff:a.b.c.d). /verify
 // unwraps it too; unwrapping here keeps such visitors out of the IPv6 rule.
 const IPV4_MAPPED_PREFIX = '::ffff:';
-// The /verify verdict is cached per key and IP for a minute: the field variables of one hit, and a
-// session the same visitor opens right after (e.g. a second tab), reuse it.
+// The /verify verdict is cached per key and IP for a minute: a session the same visitor opens right
+// after (e.g. a second tab) reuses it.
 const VERDICT_CACHE_PREFIX = 'vx_verdict|';
 const VERDICT_CACHE_TTL_MS = 60 * 1000;
-// A failed /verify call is cached briefly too. GTM runs the campaign variable once per field
-// variable that reads it, one after another (in preview: three runs for one hit, one call). Without this, a run that failed and a later run that succeeded would give one hit a
-// mixed campaign (original source, Voxus medium). Short, so a later session start retries.
+// A failed /verify call is cached briefly too, so a session start right after a failure doesn't
+// call again at once. GTM runs the campaign variable once per field variable that reads it, in
+// parallel, so the three runs of one hit can each call /verify before any answer is cached; a run
+// that fails next to one that succeeds gives that hit a mixed campaign. Short, so a later session
+// start retries.
 const FAILED_VERIFY_CACHE_TTL_MS = 30 * 1000;
 // The storage has no TTL and can't list its keys, so an expired verdict would stay in the
 // server's memory for good. Each verdict's key is also listed in the bucket of the minute it was
@@ -394,7 +396,7 @@ function parseIsoSeconds(value) {
 // hand. The Gallery only knows commit SHAs, and a template can't hold its own commit's SHA, so this
 // is how the code says which release it is: it is sent to /verify/sgtm as X-Voxus-Template-Version.
 // 0.0.0 until the first release.
-const TEMPLATE_VERSION = '1.0.1';
+const TEMPLATE_VERSION = '1.0.2';
 
 // The /verify/sgtm call: request, answer and the verdict cache, with its cleanup.
 // A failed verdict, with the API's error code when it sent one (bad_key, not_whitelisted,
