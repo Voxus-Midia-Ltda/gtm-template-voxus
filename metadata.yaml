@@ -1,6 +1,8 @@
 homepage: https://www.voxus.com.br
 documentation: https://github.com/Voxus-Midia-Ltda/gtm-template-voxus#readme
 versions:
+  - sha: 82d4d6fe2251b55aabe9debdbd82cbc839c668e8
+    changeNotes: "v1.0.3: The template's terms of service text now matches the Community Template Gallery's wording exactly. Nothing changes in how it works; nothing to do."
   - sha: 1047874b68cafab08ce1354683172d6b3a2e0acb
     changeNotes: "v1.0.2: The help text of \"What this variable returns\" now describes the setup in this README: an \"Augment event\" transformation, instead of editing your GA4 tag's parameters. Nothing to do if your setup already uses the transformation."
   - sha: 3fe78b6e91ee560c71987675084c3dfc27f5a099
